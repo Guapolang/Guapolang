@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Special Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f4f4f4;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      width: 220px;
+      font-size: 16px;
+      margin: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 20px;
+    }
+    iframe {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 560px;
+      height: 315px;
+      border: none;
+      display: none;
+    }
+    #lyrics {
+      margin-top: 30px;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      white-space: pre-line;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Special Calculator</h1>
+  <input id="expr" placeholder="Type math here (e.g. 5+7)" />
+  <br>
+  <button onclick="calculate()">Calculate</button>
+  <div id="result">Result: —</div>
+
+  <!-- YouTube embed for Sagip -->
+  <iframe id="player"
+    src=""
+    allow="autoplay"
+    allowfullscreen>
+  </iframe>
+
+  <!-- Lyrics section -->
+  <div id="lyrics">
+    <h2>Sagip - Jan Roberts</h2>
+    <p>
+Handa akong manatili  
+Hanggang sa'yong pagkalma  
+Magsisilbing lakas mo  
+Tuwing nanghihina ka  
+Patatahanin kita kapag  
+May problema ka  
+Dadamayan ka sa lahat  
+Aking sinta  
+    </p>
+  </div>
+
+  <script>
+    function safeEval(expr) {
+      if (!/^[0-9+\-*/().\s%]+$/.test(expr)) throw new Error("Invalid input")
+      return eval(expr)
+    }
+
+    function calculate() {
+      const expr = document.getElementById("expr").value.trim()
+      const res = document.getElementById("result")
+      const player = document.getElementById("player")
+      const lyrics = document.getElementById("lyrics")
+
+      if (!expr) {
+        res.textContent = "Result: —"
+        player.style.display = "none"
+        lyrics.style.display = "none"
+        return
+      }
+
+      try {
+        const val = safeEval(expr)
+        res.textContent = "Result: " + val
+        // Load Sagip video with autoplay
+        player.src = "https://www.youtube.com/embed/C43pOpjLLfM?autoplay=1"
+        player.style.display = "block"
+        lyrics.style.display = "block"
+      } catch (e) {
+        res.textContent = "Error"
+        player.style.display = "none"
+        lyrics.style.display = "none"
+      }
+    }
+  </script>
+</body>
+</html>
